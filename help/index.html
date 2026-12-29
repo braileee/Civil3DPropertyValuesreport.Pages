@@ -26,16 +26,24 @@
 <h2>The report</h2>
 <div class="scroll"><table>
 <tr><th>Tab</th><th>What it shows</th></tr>
-<tr><td>Selected</td><td>One row for each selected object. Click a row: the drawing zooms to the object.</td></tr>
+<tr><td>Selected</td><td>One row for each selected object. Click it: the drawing zooms to the object.</td></tr>
 <tr><td>Total</td><td>The sum of the objects on the tab Selected and their number. With a filter: only of the rows you see. A text that is not the same for all of them shows <code>*VARIES*</code>.</td></tr>
-<tr><td>By segments</td><td>The lines and arcs of the polylines and feature lines on the tab Selected, numbered in their order. Click a row: the drawing zooms to the segment.</td></tr>
+<tr><td>By segments</td><td>The lines and arcs of the polylines and feature lines on the tab Selected, numbered in their order. Click one: the drawing zooms to the segment.</td></tr>
 </table></div>
 <ul>
-<li><b>Sort:</b> click a column heading. Numbers are sorted by their value.</li>
+<li><b>Sort:</b> click the name of a property. Numbers are sorted by their value.</li>
 <li><b>Decimals:</b> choose 0 to 4 decimals. Totals are added with full precision and rounded last, so a total can differ in the last digit from the sum of the rounded rows.</li>
-<li><b>Copy:</b> select a row and press <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+<li><b>Copy:</b> select a row and press <kbd>Ctrl</kbd>+<kbd>C</kbd>. With the properties as rows: click a cell to copy its value.</li>
 <li><b>F1</b> opens this help. <b>Esc</b> closes the window (not the palette).</li>
 </ul>
+
+<h2 id="layout">Properties as columns or as rows</h2>
+<p>The button at the top right of the table turns it:</p>
+<ul>
+<li><b>Properties as columns:</b> one row for each object. Good for long lists.</li>
+<li><b>Properties as rows:</b> one column for each object, so you can compare a few objects side by side. Sort and filter with the names of the properties at the left. At most 300 objects are shown; totals and exports use all of them.</li>
+</ul>
+<p>The choice holds for all three tabs, and the app remembers it.</p>
 
 <h2 id="place">Palette or window, light or dark</h2>
 <p>The report opens as a palette of AutoCAD. Drag it to an edge of the drawing to dock it, or let it hide itself, as you do with the Properties palette. The buttons at the bottom left:</p>
@@ -46,7 +54,7 @@
 </ul>
 
 <h2 id="filters">Filter and search a column</h2>
-<p>Click the funnel in a column heading on the tabs Selected and By segments. It works as in Excel:</p>
+<p>Click the funnel beside the name of a property on the tabs Selected and By segments. It works as in Excel:</p>
 <ul>
 <li><b>List:</b> tick the values you want to see. <i>(Blanks)</i> are the empty cells.</li>
 <li><b>Search:</b> type a part of a value to shorten the list. OK then keeps only the ticked values you found.</li>
@@ -80,11 +88,11 @@
 </ul>
 
 <h2 id="export">Export</h2>
-<p>Click <b>Export...</b>, choose the format and tick the tables: Selected, Total, By segments. The app remembers your choices.</p>
+<p>Click <b>Export...</b>, choose the format and tick the tables: Selected, Total, By segments. The app remembers your choices. <b>Properties as rows</b> writes a line for each property and a column for each object; it starts as the report shows its tables.</p>
 <div class="scroll"><table>
 <tr><th>Format</th><th>Result</th></tr>
 <tr><td>Excel workbook (.xlsx)</td><td>One file with a sheet for each table. Numbers are real numbers with their full value; Excel shows the decimals you chose.</td></tr>
-<tr><td>Excel 97-2003 (.xls)</td><td>The same for old programs; at most 65 535 rows.</td></tr>
+<tr><td>Excel 97-2003 (.xls)</td><td>The same for old programs; at most 65 535 rows and 256 columns.</td></tr>
 <tr><td>Text file (.csv, .txt)</td><td>One file for each table: <code>name-Selected.csv</code>, <code>name-Total.csv</code>, <code>name-Segments.csv</code>.</td></tr>
 <tr><td>AutoCAD table</td><td>Choose one of the table styles of the drawing, then pick a point: the tables are inserted there, one below the other. <code>U</code> removes them.</td></tr>
 </table></div>
@@ -92,7 +100,7 @@
 <p>Separator: the list separator of Windows, comma, semicolon, tab, space, dot, vertical bar or your own characters. Decimal sign: as in Windows, dot or comma. With the settings of Windows a double click opens the file correctly in Excel. A value that contains the separator is written in quotes, so programs still read it as one value.</p>
 <p>Existing files are replaced only after you confirm.</p>
 <h3>AutoCAD tables</h3>
-<p>Text size, colors and borders come from the table style. If the text is too small or too large for your drawing, choose another style, or create one with <code>TABLESTYLE</code> before. An inserted table shows the values of that moment; it does not change later. For more than 2000 rows use Excel.</p>
+<p>Text size, colors and borders come from the table style. If the text is too small or too large for your drawing, choose another style, or create one with <code>TABLESTYLE</code> before. An inserted table shows the values of that moment; it does not change later. For more than 2000 rows, or more than 200 objects as columns, use Excel.</p>
 
 <h2>Troubleshooting</h2>
 <h3>The table stays empty although objects are selected</h3>
