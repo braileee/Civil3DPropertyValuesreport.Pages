@@ -1,6 +1,6 @@
-# Spark Properties Report - Pages
+# Spark Quantities - Pages
 
-Static GitHub Pages site for **Spark Properties Report**, a free app for AutoCAD and Civil 3D 2022 to 2027. The source code is in [braileee/Civil3DPropertyValuesReport](https://github.com/braileee/Civil3DPropertyValuesReport). No build step, no external resources.
+Static GitHub Pages site for **Spark Quantities**, a free app for AutoCAD and Civil 3D 2022 to 2027. The source code is in [braileee/Civil3DPropertyValuesReport](https://github.com/braileee/Civil3DPropertyValuesReport). No build step, no external resources.
 
 Published at <https://braileee.github.io/Civil3DPropertyValuesreport.Pages/>
 

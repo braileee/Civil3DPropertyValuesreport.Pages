@@ -4,37 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Help for Spark Properties Report: lengths, areas and volumes of the selected objects in AutoCAD and Civil 3D.">
-<title>Help - Spark Properties Report</title>
+<meta name="description" content="Help for Spark Quantities: lengths, areas and volumes of the selected objects in AutoCAD and Civil 3D.">
+<title>Help - Spark Quantities</title>
 <link rel="icon" href="../assets/icon-120.png" type="image/png">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Properties Report</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../#support">Support</a></nav></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Quantities</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../#support">Support</a></nav></div></header>
 <main class="page">
-<h1>Spark Properties Report</h1>
+<h1>Spark Quantities</h1>
 <p class="muted">Help for AutoCAD and Civil 3D 2022 to 2027 &middot; version 1.0.0 &middot; <a href="privacy-policy.html">Privacy policy</a></p>
-<p>Select objects in the drawing and read their lengths, areas, volumes and thickness in one table, with totals, a list of segments, filters and export to Excel, text files and AutoCAD tables. The app never changes your objects; it adds something to the drawing only when you insert a table.</p>
+<p>Select objects in the drawing and read their lengths, areas, volumes and thickness in one table, with totals, a list of segments, filters, saved selections and export to Excel, text files and AutoCAD tables. The app never changes your objects; it adds something to the drawing only when you insert a table or save a selection.</p>
 
 <h2>Start</h2>
 <ol>
 <li>Open a drawing in AutoCAD or Civil 3D.</li>
-<li>Click <b>Add-ins &gt; Spark Properties Report &gt; Properties Report</b>, or type <code>SPKPROPREPORT</code>.</li>
+<li>Click <b>Add-ins &gt; Spark Quantities &gt; Quantities</b>, or type <code>SPKPROPREPORT</code>.</li>
 <li>Select objects. The report can stay open: it follows the selection and the active drawing. Objects that were selected before are listed at once.</li>
 </ol>
 
 <h2>The report</h2>
 <div class="scroll"><table>
 <tr><th>Tab</th><th>What it shows</th></tr>
+<tr><td>Total</td><td>Open at first. The sum of the selected objects and their number. With a filter: only of the objects that pass it. A text that is not the same for all of them shows <code>*VARIES*</code>.</td></tr>
 <tr><td>Selected</td><td>One row for each selected object. Click it: the drawing zooms to the object.</td></tr>
-<tr><td>Total</td><td>The sum of the objects on the tab Selected and their number. With a filter: only of the rows you see. A text that is not the same for all of them shows <code>*VARIES*</code>.</td></tr>
-<tr><td>By segments</td><td>The lines and arcs of the polylines and feature lines on the tab Selected, numbered in their order. Click one: the drawing zooms to the segment.</td></tr>
+<tr><td>By segments</td><td>The segments of the polylines, feature lines, alignments and profiles on the tab Selected, numbered in their order: lines, arcs, the spirals of alignments and the parabolas of profiles. Click one: the drawing zooms to the segment.</td></tr>
+<tr><td>Selections</td><td>The selections you <a href="#selections">saved</a> in this drawing. Click a row: its objects are selected. Double-click it: the tab Selected opens too.</td></tr>
 </table></div>
 <ul>
+<li><b>Object Type</b> says what it is, for example Polyline or Alignment. <b>Name</b> is the name of a Civil 3D object, for example of an alignment, a surface or a pipe. Objects of AutoCAD have none.</li>
 <li><b>Sort:</b> click the name of a property. Numbers are sorted by their value.</li>
-<li><b>Decimals:</b> choose 0 to 4 decimals. Totals are added with full precision and rounded last, so a total can differ in the last digit from the sum of the rounded rows.</li>
+<li><b>Move a column:</b> drag its heading to another place. The tabs Total and Selected have the same order, and the app remembers it. The <a href="#settings">settings</a> have arrows for it.</li>
+<li><b>Decimals:</b> choose 0 to 9 decimals for each column in the <a href="#settings">settings</a>. Totals are added with full precision and rounded last, so a total can differ in the last digit from the sum of the rounded rows.</li>
 <li><b>Copy:</b> select a row and press <kbd>Ctrl</kbd>+<kbd>C</kbd>. With the properties as rows: click a cell to copy its value.</li>
-<li><b>F1</b> opens this help. <b>Esc</b> closes the window (not the palette).</li>
+<li><b>F1</b> opens this help while the pointer is over the report, or after a click anywhere in it. Otherwise F1 opens the help of AutoCAD. <b>Esc</b> closes the window (not the palette).</li>
 </ul>
 
 <h2 id="layout">Properties as columns or as rows</h2>
@@ -43,22 +46,45 @@
 <li><b>Properties as columns:</b> one row for each object. Good for long lists.</li>
 <li><b>Properties as rows:</b> one column for each object, so you can compare a few objects side by side. Sort and filter with the names of the properties at the left. At most 300 objects are shown; totals and exports use all of them.</li>
 </ul>
-<p>The choice holds for all three tabs, and the app remembers it.</p>
+<p>The choice holds for the tabs Total, Selected and By segments, and the app remembers it. The columns of the <a href="#settings">settings</a>, their order and decimals hold for both.</p>
 
 <h2 id="place">Palette or window, light or dark</h2>
-<p>The report opens as a palette of AutoCAD. Drag it to an edge of the drawing to dock it, or let it hide itself, as you do with the Properties palette. The buttons at the bottom left:</p>
+<p>The report opens as a palette of AutoCAD. Drag it to an edge of the drawing to dock it, or let it hide itself, as you do with the Properties palette. AutoCAD remembers its place. The report never opens by itself when AutoCAD starts. The buttons at the bottom left:</p>
 <ul>
-<li><b>Show as window / Show as palette:</b> changes the place. A window moves freely, also to another screen. The app remembers your choice.</li>
+<li><b>Show as window / Show as palette:</b> changes the place. A window moves freely, also to another screen. The app remembers your choice. It is in the <a href="#settings">settings</a> too.</li>
 <li><b>Dark theme / Light theme:</b> changes the colors of the report. Until you use it, the report has the theme of AutoCAD and changes with it. Choose the theme of AutoCAD again and it follows again.</li>
+<li><b>Settings:</b> palette or window, the tabs, the columns, their order and decimals, see below.</li>
 <li><b>Help</b>, <b>Privacy policy</b> and <b>About</b> (version and contact).</li>
 </ul>
 
+<h2 id="selections">Save a selection</h2>
+<p>Click <b>Save selection</b> beside Export... to keep the objects of the open tab under a name. The app offers <i>Selection 1</i>, <i>Selection 2</i> and so on; type another name if you like. With a filter, only the objects of the rows you see are saved. The tab <b>Selections</b> lists the saved selections with the number of their objects.</p>
+<ul>
+<li><b>Select again:</b> click a row. Its objects are selected in the drawing, and the other tabs show them. Double-click a row to go to the tab Selected at the same time.</li>
+<li><b>Delete:</b> click the bin at the right end of the row.</li>
+<li><b>Rename, sort:</b> right-click a row; you can delete it there too. Sort by name or by count; the same command again turns the order around. A click on a column heading sorts too. Deleting a selection does not delete its objects.</li>
+<li>The selections are stored in the drawing, so everybody who has the app sees them. Save the drawing to keep them.</li>
+<li>Objects that were erased are no longer counted. AutoCAD can select only objects in the open space: for those in another layout the report shows a message.</li>
+</ul>
+
+<h2 id="settings">Settings: tabs, columns, order and decimals</h2>
+<p>Click the gear at the bottom left. At the top, choose whether the report is a palette or a window, and which tabs it shows. The report opens with the first of them. At least one tab stays; a hidden tab can still be exported. Below, the dialog lists the columns of the tabs Total and Selected on the left, and those of By segments on the right.</p>
+<ul>
+<li><b>Add or remove a column:</b> tick it or clear the tick. Each table keeps at least one column.</li>
+<li><b>Decimals of a column:</b> choose 0 to 9 beside its name, for example no decimals for areas and three for the thickness. AutoCAD and Excel calculate with about 15 digits in all: in a very large number the last of nine decimals mean nothing.</li>
+<li><b>Order of the columns:</b> the arrows beside a column move it up or down; the first one stands on the left of the table. You can also drag a heading in the table. With the properties as rows, the first one stands at the top.</li>
+<li><b>Hide empty columns</b> is on at first: a column is shown only when at least one selected object has a value for it. Select only blocks and there is no length or area; add a polyline and they are there. Zero is a value, and a column with a filter stays. Clear the tick to see all the columns you chose, empty ones too.</li>
+<li><b>Reset</b> shows all tabs and columns again, the columns in their first order and with two decimals, and hides empty columns. Palette or window stays as it is.</li>
+<li>Nothing changes until you click <b>OK</b>.</li>
+</ul>
+<p>The exports and AutoCAD tables have the same columns, order and decimals as the report. When you remove a column, its filter and sorting are removed too. The app remembers the settings.</p>
+
 <h2 id="filters">Filter and search a column</h2>
-<p>Click the funnel beside the name of a property on the tabs Selected and By segments. It works as in Excel:</p>
+<p>Click the funnel beside the name of a property. It works as in Excel. Total and Selected share their filters: set one on either tab, and it holds for both. On Total too, a filter looks at each object, not at the sum. By segments has filters of its own.</p>
 <ul>
 <li><b>List:</b> tick the values you want to see. <i>(Blanks)</i> are the empty cells.</li>
 <li><b>Search:</b> type a part of a value to shorten the list. OK then keeps only the ticked values you found.</li>
-<li><b>Number filter:</b> equals, does not equal, greater than, less than, between and more. The number is compared as you see it, with the chosen decimals. <b>Text filter:</b> equals, begins with, ends with, contains and their opposites.</li>
+<li><b>Number filter:</b> equals, does not equal, greater than, less than, between and more. The number is compared as you see it, with the decimals of its column. <b>Text filter:</b> equals, begins with, ends with, contains and their opposites.</li>
 <li>Filters of several columns work together. A colored funnel marks a column with a filter.</li>
 <li>Filters stay when you select other objects. <b>Clear filters</b> above the table removes them all.</li>
 </ul>
@@ -74,24 +100,25 @@
 <tr><td>Hatch, region</td><td>Area</td></tr>
 <tr><td>3D solid</td><td>Volume, surface area (Area 3D), thickness</td></tr>
 <tr><td>Civil 3D feature line</td><td>Length 2D and 3D, segments, style</td></tr>
-<tr><td>Civil 3D alignment, profile</td><td>Length 2D, style</td></tr>
+<tr><td>Civil 3D alignment, profile</td><td>Length 2D, segments, style</td></tr>
 <tr><td>Civil 3D pipe</td><td>Length 2D and 3D from center to center, style</td></tr>
 <tr><td>Civil 3D parcel</td><td>Area 2D, style</td></tr>
 <tr><td>Civil 3D surface (TIN, grid)</td><td>Area 2D and 3D, style</td></tr>
-<tr><td>Other objects</td><td>Name, handle, layer (and the style of Civil 3D objects)</td></tr>
+<tr><td>Other objects</td><td>Object type, handle, layer (and the name and style of Civil 3D objects)</td></tr>
 </table></div>
 <ul>
 <li><b>Length 2D</b> is measured in plan, <b>Length 3D</b> along the object in space.</li>
 <li><b>Area 2D</b> is the area seen in plan, <b>Area 3D</b> the area of the object itself. They are equal for flat, horizontal objects.</li>
 <li><b>Thickness</b> is the height of a 3D solid: the size of its bounding box along the Z axis of the world coordinate system.</li>
+<li>The segments of a profile are measured along the stations, so together they are as long as the profile. The drawing can zoom to them when a profile view shows the profile.</li>
 <li>Segments of a feature line are measured straight from point to point. For a feature line with arcs their sum is a little shorter than the length of the feature line.</li>
 </ul>
 
 <h2 id="export">Export</h2>
-<p>Click <b>Export...</b>, choose the format and tick the tables: Selected, Total, By segments. The app remembers your choices. <b>Properties as rows</b> writes a line for each property and a column for each object; it starts as the report shows its tables.</p>
+<p>Click <b>Export...</b>, choose the format and tick the tables: Selected, Total, By segments. The app remembers your choices. The tables are written as the report shows them: with the same columns, and with the properties as columns or as rows (button at the top right of the table).</p>
 <div class="scroll"><table>
 <tr><th>Format</th><th>Result</th></tr>
-<tr><td>Excel workbook (.xlsx)</td><td>One file with a sheet for each table. Numbers are real numbers with their full value; Excel shows the decimals you chose.</td></tr>
+<tr><td>Excel workbook (.xlsx)</td><td>One file with a sheet for each table. Numbers are real numbers with their full value; Excel shows the decimals you chose for each column.</td></tr>
 <tr><td>Excel 97-2003 (.xls)</td><td>The same for old programs; at most 65 535 rows and 256 columns.</td></tr>
 <tr><td>Text file (.csv, .txt)</td><td>One file for each table: <code>name-Selected.csv</code>, <code>name-Total.csv</code>, <code>name-Segments.csv</code>.</td></tr>
 <tr><td>AutoCAD table</td><td>Choose one of the table styles of the drawing, then pick a point: the tables are inserted there, one below the other. <code>U</code> removes them.</td></tr>
@@ -107,6 +134,8 @@
 <p>The app reads objects that are selected while no command is running. Set the system variable <code>PICKFIRST</code> to 1 and select again.</p>
 <h3>The table says that no selected object passes the filters</h3>
 <p>Filters stay when you select other objects. Click <b>Clear filters</b> above the table.</p>
+<h3>A tab or a column is missing</h3>
+<p>A column without any value in the selected objects is hidden. To see it all the same, clear <b>Hide empty columns</b> in the <a href="#settings">settings</a>. Otherwise the tab or column is switched off there: tick it, or click <b>Reset</b>.</p>
 <h3>There is no panel on the Add-ins tab</h3>
 <p>Type <code>SPKPROPREPORT</code>. If the command is unknown, close AutoCAD, install the app again and start AutoCAD. When AutoCAD asks whether to load the app, choose to load it.</p>
 <h3>A hatch has no area</h3>
@@ -124,7 +153,7 @@
 </ul>
 
 <h2>Install and uninstall</h2>
-<p>Close AutoCAD and Civil 3D and run the installer from the Autodesk App Store. To uninstall, close them and remove Spark Properties Report in Windows Settings &gt; Apps &gt; Installed apps. The app leaves nothing in your drawings except the tables you inserted. Its settings are one small text file, which you can delete: <code>%LocalAppData%\Spark\PropertiesReport\settings.txt</code>.</p>
+<p>Close AutoCAD and Civil 3D and run the installer from the Autodesk App Store. To uninstall, close them and remove Spark Quantities in Windows Settings &gt; Apps &gt; Installed apps. The app leaves nothing in your drawings except the tables you inserted and the selections you saved. Its settings are one small text file, which you can delete: <code>%LocalAppData%\Spark\PropertiesReport\settings.txt</code>.</p>
 
 <h2>Support</h2>
 <p>Write to <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a> with the version of the app (1.0.0), your product and year (for example Civil 3D 2026) and what you did. Website: <a href="https://sparkbim.pages.dev">sparkbim.pages.dev</a></p>
@@ -133,6 +162,6 @@
 <p><b>1.0.0</b>: first release.</p>
 <p class="muted">&copy; 2026 Stanislau Paulavitski. An independent product. Autodesk, AutoCAD and Civil 3D are registered trademarks of Autodesk, Inc.</p>
 </main>
-<footer class="site-footer"><div class="wrap"><p>Spark Properties Report 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
+<footer class="site-footer"><div class="wrap"><p>Spark Quantities 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../#support">Support</a></p></div></footer>
 </body>
 </html>
